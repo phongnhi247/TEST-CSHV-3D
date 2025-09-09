@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chăm sóc học viên 3D</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .form-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .form-section h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .generate-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            width: 100%;
+        }
+        
+        .generate-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .clear-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .clear-btn:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+        
+        .result-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .result-section h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #e1e5e9;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #555;
+            transition: all 0.3s;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            margin-right: 5px;
+            text-align: center;
+        }
+        
+        .tab:last-child {
+            margin-right: 0;
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .tab:hover:not(.active) {
+            background: #e9ecef;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .template-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .template-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .template-header.male {
+            background: #e3f2fd;
+            color: #1565c0;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .template-header.female {
+            background: #fce4ec;
+            color: #c2185b;
+            border-left: 4px solid #e91e63;
+        }
+        
+        .result-content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e1e5e9;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+        
+        .copy-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: #218838;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin-top: 10px;
+            display: none;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Chăm sóc học viên 3D</h1>
+            <p>Tự động tạo nội dung với thông tin mới chỉ trong vài giây</p>
+        </div>
+        
+        <div class="content">
+            <div class="form-section">
+                <h3>📅 Thông tin khóa học mới</h3>
+                <p style="color: #666; margin-bottom: 25px; font-style: italic;">⏰ Tự động: 3 buổi liên tiếp, giờ học cố định 19H45</p>
+                
+                <div class="form-group">
+                    <label>👤 Tên người chăm sóc:</label>
+                    <input type="text" id="caretakerName" placeholder="Nhập tên người chăm sóc" style="font-size: 16px;" />
+                </div>
+
+                <div class="form-group">
+                    <label>🗓️ Ngày bắt đầu khóa học:</label>
+                    <input type="date" id="startDate" style="font-size: 16px;" />
+                </div>
+                
+                <div class="form-group">
+                    <label>💰 Link Zalo nhóm X3 THU NHẬP:</label>
+                    <input type="text" id="zaloLinkX3" placeholder="VD: https://zalo.me/g/gemsph369" style="font-family: monospace;" />
+                </div>
+                
+                <div class="form-group">
+                    <label>🚀 Link Zalo nhóm 1000$ THỤ ĐỘNG:</label>
+                    <input type="text" id="zaloLink1000" placeholder="VD: https://zalo.me/g/abc123xyz" style="font-family: monospace;" />
+                </div>
+                
+                <div style="background: #e8f4fd; padding: 15px; border-radius: 8px; margin: 20px 0; font-size: 14px;">
+                    <strong>🤖 Tự động tính toán:</strong><br />
+                    • Ngày 1, 2, 3: <span id="previewDates">Chọn ngày bắt đầu để xem</span><br />
+                    • Giờ học: <strong>19H45</strong> (cố định)<br />
+                    • Template: Nam &amp; Nữ cho 2 khóa học<br />
+                    • Link Zalo: Tự động chọn đúng nhóm theo khóa học<br />
+                    • 💾 Dữ liệu được lưu tự động<br />
+                    • 🗑️ Có thể xóa dữ liệu để cập nhật khóa mới
+                </div>
+                
+                <button class="generate-btn" onclick="generateContent()">
+                    ⚡ Tạo nội dung ngay (2 giây)
+                </button>
+                
+                <button class="clear-btn" onclick="clearAllData()">
+                    🗑️ Xóa dữ liệu &amp; Làm mới
+                </button>
+            </div>
+            
+            <div class="result-section" id="resultSection" style="display: none;">
+                <h3>📋 Nội dung đã được tạo</h3>
+                
+                <!-- Tabs cho 2 khóa học -->
+                <div class="tabs">
+                    <button class="tab active" onclick="switchCourseTab('x3')">💰 3 NGÀY X3 THU NHẬP</button>
+                    <button class="tab" onclick="switchCourseTab('1000')">🚀 3 NGÀY TẠO 1000$ THỤ ĐỘNG</button>
+                </div>
+                
+                <!-- Tab X3 THU NHẬP -->
+                <div class="tab-content active" id="x3Tab">
+                    <!-- Template Nam X3 -->
+                    <div class="template-container">
+                        <div class="template-header male">
+                            <span>👨 TEMPLATE CHO NAM</span>
+                        </div>
+                        <div class="result-content" id="x3MaleContent"></div>
+                        <button class="copy-btn" onclick="copyContent('x3Male')">📋 Sao chép nội dung</button>
+                        <div class="success-message" id="x3MaleSuccessMessage">✅ Đã sao chép template Nam!</div>
+                    </div>
+                    
+                    <!-- Template Nữ X3 -->
+                    <div class="template-container">
+                        <div class="template-header female">
+                            <span>👩 TEMPLATE CHO NỮ</span>
+                        </div>
+                        <div class="result-content" id="x3FemaleContent"></div>
+                        <button class="copy-btn" onclick="copyContent('x3Female')">📋 Sao chép nội dung</button>
+                        <div class="success-message" id="x3FemaleSuccessMessage">✅ Đã sao chép template Nữ!</div>
+                    </div>
+                </div>
+                
+                <!-- Tab 1000$ THỤ ĐỘNG -->
+                <div class="tab-content" id="1000Tab">
+                    <!-- Template Nam 1000$ -->
+                    <div class="template-container">
+                        <div class="template-header male">
+                            <span>👨 TEMPLATE CHO NAM</span>
+                        </div>
+                        <div class="result-content" id="1000MaleContent"></div>
+                        <button class="copy-btn" onclick="copyContent('1000Male')">📋 Sao chép nội dung</button>
+                        <div class="success-message" id="1000MaleSuccessMessage">✅ Đã sao chép template Nam!</div>
+                    </div>
+                    
+                    <!-- Template Nữ 1000$ -->
+                    <div class="template-container">
+                        <div class="template-header female">
+                            <span>👩 TEMPLATE CHO NỮ</span>
+                        </div>
+                        <div class="result-content" id="1000FemaleContent"></div>
+                        <button class="copy-btn" onclick="copyContent('1000Female')">📋 Sao chép nội dung</button>
+                        <div class="success-message" id="1000FemaleSuccessMessage">✅ Đã sao chép template Nữ!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<script>
+    const STORAGE_KEY = 'courseContentData';
+
+    function saveData() {
+        try {
+            const data = {
+                startDate: document.getElementById('startDate').value || '',
+                zaloLinkX3: document.getElementById('zaloLinkX3').value || '',
+                zaloLink1000: document.getElementById('zaloLink1000').value || '',
+                caretakerName: document.getElementById('caretakerName').value || '',
+                timestamp: Date.now()
+            };
+            window.savedCourseData = data;
+            sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            console.log('Data saved:', data);
+        } catch(e) {
+            console.error('Save error:', e);
+        }
+    }
+
+    function loadData() {
+        try {
+            let data = window.savedCourseData;
+            if (!data) {
+                const stored = sessionStorage.getItem(STORAGE_KEY);
+                if (stored) {
+                    data = JSON.parse(stored);
+                    window.savedCourseData = data;
+                }
+            }
+            if (data) {
+                document.getElementById('startDate').value = data.startDate || '';
+                document.getElementById('zaloLinkX3').value = data.zaloLinkX3 || '';
+                document.getElementById('zaloLink1000').value = data.zaloLink1000 || '';
+                document.getElementById('caretakerName').value = data.caretakerName || '';
+                if (data.startDate) {
+                    updatePreviewDates(data.startDate);
+                }
+                console.log('Data loaded:', data);
+            }
+        } catch(e) {
+            console.error('Load error:', e);
+        }
+    }
+
+    function clearAllData() {
+        console.log('Clear button clicked');
+        try {
+            window.savedCourseData = null;
+            window.templates = null;
+            console.log('Memory cleared');
+
+            sessionStorage.removeItem(STORAGE_KEY);
+            console.log('SessionStorage cleared');
+
+            const startDateEl = document.getElementById('startDate');
+            const zaloX3El = document.getElementById('zaloLinkX3');
+            const zalo1000El = document.getElementById('zaloLink1000');
+            const caretakerEl = document.getElementById('caretakerName');
+            const previewEl = document.getElementById('previewDates');
+
+            if (startDateEl) {
+                startDateEl.value = '';
+                console.log('Start date cleared');
+            }
+            if (zaloX3El) {
+                zaloX3El.value = '';
+                console.log('Zalo X3 cleared');
+            }
+            if (zalo1000El) {
+                zalo1000El.value = '';
+                console.log('Zalo 1000 cleared');
+            }
+            if (caretakerEl) {
+                caretakerEl.value = '';
+                console.log('Caretaker name cleared');
+            }
+            if (previewEl) {
+                previewEl.textContent = 'Chọn ngày bắt đầu để xem';
+                console.log('Preview cleared');
+            }
+
+            const resultSection = document.getElementById('resultSection');
+            if (resultSection) {
+                resultSection.style.display = 'none';
+                console.log('Result section hidden');
+            }
+
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            tabContents.forEach(content => content.classList.remove('active'));
+            console.log('Tabs reset');
+
+            if (tabs.length > 0) {
+                tabs[0].classList.add('active');
+                console.log('First tab activated');
+            }
+            const firstTabContent = document.getElementById('x3Tab');
+            if (firstTabContent) {
+                firstTabContent.classList.add('active');
+                console.log('First tab content activated');
+            }
+
+            const templateIds = ['x3MaleContent', 'x3FemaleContent', '1000MaleContent', '1000FemaleContent'];
+            templateIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.textContent = '';
+                    console.log('Cleared content:', id);
+                }
+            });
+
+            const successMessages = document.querySelectorAll('.success-message');
+            successMessages.forEach(msg => {
+                msg.style.display = 'none';
+            });
+            console.log('Success messages hidden');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            console.log('Scrolled to top');
+
+            setTimeout(() => {
+                alert('✅ Đã xóa tất cả dữ liệu thành công!\n\nBạn có thể nhập thông tin khóa học mới.');
+            }, 100);
+
+            console.log('Clear completed successfully at:', new Date());
+        } catch(error) {
+            console.error('Error during clear:', error);
+            alert('❌ Có lỗi xảy ra khi xóa dữ liệu: ' + error.message);
+        }
+    }
+
+    function updatePreviewDates(startDateInput) {
+        if (!startDateInput) return;
+
+        try {
+            const startDate = new Date(startDateInput);
+            const date2 = new Date(startDate);
+            date2.setDate(startDate.getDate() + 1);
+            const date3 = new Date(startDate);
+            date3.setDate(startDate.getDate() + 2);
+
+            const formatDate = (date) => {
+                const day = String(date.getDate()).padStart(2, '0');
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const year = date.getFullYear();
+                return `${day}/${month}/${year}`;
+            };
+
+            document.getElementById('previewDates').innerHTML =
+                `<strong>${formatDate(startDate)}</strong>, <strong>${formatDate(date2)}</strong>, <strong>${formatDate(date3)}</strong>`;
+        } catch(e) {
+            console.error('Preview update error:', e);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('DOM loaded');
+        loadData();
+
+        document.getElementById('startDate').addEventListener('change', function() {
+            updatePreviewDates(this.value);
+            saveData();
+        });
+
+        document.getElementById('zaloLinkX3').addEventListener('input', saveData);
+        document.getElementById('zaloLink1000').addEventListener('input', saveData);
+        document.getElementById('caretakerName').addEventListener('input', saveData);
+        console.log('Initialization complete');
+    });
+
+    function generateContent() {
+        const startDateInput = document.getElementById('startDate').value;
+        const zaloLinkX3 = document.getElementById('zaloLinkX3').value;
+        const zaloLink1000 = document.getElementById('zaloLink1000').value;
+        const caretakerName = document.getElementById('caretakerName').value || 'Phong Nhi';
+
+        if (!startDateInput || !zaloLinkX3 || !zaloLink1000) {
+            alert('⚠️ Vui lòng điền đầy đủ: Ngày bắt đầu + 2 link Zalo!');
+            return;
+        }
+        saveData();
+
+        const startDate = new Date(startDateInput);
+        const date2 = new Date(startDate);
+        date2.setDate(startDate.getDate() + 1);
+        const date3 = new Date(startDate);
+        date3.setDate(startDate.getDate() + 2);
+
+        const day1 = String(startDate.getDate()).padStart(2, '0');
+        const month1 = String(startDate.getMonth() + 1).padStart(2, '0');
+        const year1 = startDate.getFullYear();
+        const startDateFormatted = `${day1}/${month1}/${year1}`;
+
+        const day2 = String(date2.getDate()).padStart(2, '0');
+        const month2 = String(date2.getMonth() + 1).padStart(2, '0');
+        const year2 = date2.getFullYear();
+
+        const day3 = String(date3.getDate()).padStart(2, '0');
+        const month3 = String(date3.getMonth() + 1).padStart(2, '0');
+        const year3 = date3.getFullYear();
+
+        let dateRange;
+        if (month1 === month2 && month2 === month3) {
+            dateRange = `${parseInt(day1)} - ${parseInt(day2)} - ${parseInt(day3)}/${month1}/${year1}`;
+        } else if (month1 === month2) {
+            dateRange = `${parseInt(day1)} - ${parseInt(day2)}/${month1}/${year1} - ${parseInt(day3)}/${month3}/${year3}`;
+        } else {
+            dateRange = `${parseInt(day1)}/${month1}/${year1} - ${parseInt(day2)}/${month2}/${year2} - ${parseInt(day3)}/${month3}/${year3}`;
+        }
+
+        const time = "19H 45";
+
+        const x3MaleTemplate = `/-rose  Em chúc mừng anh đã đăng ký thành công khóa học 3 NGÀY X3 THU NHẬP  (3 buổi chính thức) của Trainer Vũ Quang Minh diễn ra vào ngày ${dateRange} lúc ${time}' (Buổi khai giảng ngày ${startDateFormatted})
+Em là ${caretakerName} - BTC hành trình X3. Anh đồng ý lời mời kết bạn của em nhé để em tiện hỗ trợ anh nhanh nhất ạ!.
+Em sẽ là người đồng hành và hỗ trợ giúp anh tham gia trong khóa học này anh nha.
+Em gửi Zalo nhóm học ạ :${zaloLinkX3} .`;
+
+        const x3FemaleTemplate = `/-rose  Em chúc mừng chị đã đăng ký thành công khóa học 3 NGÀY X3 THU NHẬP  (3 buổi chính thức) của Trainer Vũ Quang Minh diễn ra vào ngày ${dateRange} lúc ${time}' (Buổi khai giảng ngày ${startDateFormatted})
+Em là ${caretakerName} - BTC hành trình X3. Chị đồng ý lời mời kết bạn của em nhé để em tiện hỗ trợ chị nhanh nhất ạ!.
+Em sẽ là người đồng hành và hỗ trợ  giúp chị tham gia trong khóa học này chị nha.
+Em gửi Zalo nhóm học ạ :${zaloLinkX3}.`;
+
+        const template1000Male = `/-rose  Em chúc mừng anh đã đăng ký thành công khóa học 3 NGÀY TẠO 1000$ THỤ ĐỘNG  (3 buổi chính thức) của Trainer Vũ Quang Minh diễn ra vào ngày ${dateRange} lúc ${time}' (Buổi khai giảng ngày ${startDateFormatted})
+Em là ${caretakerName} - BTC hành trình X3. Anh đồng ý lời mời kết bạn của em nhé để em tiện hỗ trợ anh nhanh nhất ạ!.
+Em sẽ là người đồng hành và hỗ trợ giúp anh tham gia trong khóa học này anh nha.
+Em gửi Zalo nhóm học ạ :${zaloLink1000} .`;
+
+        const template1000Female = `/-rose  Em chúc mừng chị đã đăng ký thành công khóa học 3 NGÀY TẠO 1000$ THỤ ĐỘNG  (3 buổi chính thức) của Trainer Vũ Quang Minh diễn ra vào ngày ${dateRange} lúc ${time}' (Buổi khai giảng ngày ${startDateFormatted})
+Em là ${caretakerName} - BTC hành trình X3. Chị đồng ý lời mời kết bạn của em nhé để em tiện hỗ trợ chị nhanh nhất ạ!.
+Em sẽ là người đồng hành và hỗ trợ  giúp chị tham gia trong khóa học này chị nha.
+Em gửi Zalo nhóm học ạ :${zaloLink1000}.`;
+
+        document.getElementById('x3MaleContent').textContent = x3MaleTemplate;
+        document.getElementById('x3FemaleContent').textContent = x3FemaleTemplate;
+        document.getElementById('1000MaleContent').textContent = template1000Male;
+        document.getElementById('1000FemaleContent').textContent = template1000Female;
+
+        window.templates = {
+            x3Male: x3MaleTemplate,
+            x3Female: x3FemaleTemplate,
+            '1000Male': template1000Male,
+            '1000Female': template1000Female
+        };
+
+        document.getElementById('resultSection').style.display = 'block';
+        document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function switchCourseTab(tabName) {
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+
+        document.getElementById(tabName + 'Tab').classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    function copyContent(templateType) {
+        if (!window.templates || !window.templates[templateType]) {
+            alert('Vui lòng tạo nội dung trước khi sao chép!');
+            return;
+        }
+        
+        const content = window.templates[templateType];
+        const successMessageMap = {
+            'x3Male': 'x3MaleSuccessMessage',
+            'x3Female': 'x3FemaleSuccessMessage',
+            '1000Male': '1000MaleSuccessMessage',
+            '1000Female': '1000FemaleSuccessMessage'
+        };
+        
+        navigator.clipboard.writeText(content).then(() => {
+            const messageId = successMessageMap[templateType];
+            const message = document.getElementById(messageId);
+            if (message) {
+                message.style.display = 'block';
+                setTimeout(() => message.style.display = 'none', 3000);
+            }
+        }).catch(err => {
+            alert('Không thể sao chép. Vui lòng sao chép thủ công!');
+        });
+    }
+</script>
+</body>
+</html>
